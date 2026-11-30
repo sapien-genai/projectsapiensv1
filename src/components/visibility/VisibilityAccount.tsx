@@ -200,7 +200,7 @@ export default function VisibilityAccount() {
       <a href="#main" className="sp-skip">Skip to content</a>
       <header className="va-workspace-header">
         <a href="/" aria-label="Project Sapiens home"><img src="/brand/project-sapiens-wordmark.png" width="150" height="60" alt="Project Sapiens" /></a>
-        <nav aria-label="Account navigation"><a href="/">Main website</a><a href="mailto:tony@projectsapiens.xyz">Support</a>{user && <button className="va-link" onClick={async () => { await supabase.auth.signOut(); setData(null); }}>Sign out</button>}</nav>
+        <nav aria-label="Account navigation"><a href="/">Main website</a><a href="mailto:tony@projectsapiens.ai">Support</a>{user && <button className="va-link" onClick={async () => { await supabase.auth.signOut(); setData(null); }}>Sign out</button>}</nav>
       </header>
       <main id="main">
         <header className="va-heading">
@@ -497,7 +497,7 @@ export default function VisibilityAccount() {
                           )}
                         <a
                           className="va-link"
-                          href="mailto:tony@projectsapiens.xyz?subject=Visibility%20package%20support"
+                          href="mailto:tony@projectsapiens.ai?subject=Visibility%20package%20support"
                         >
                           Get help with a purchase
                         </a>
@@ -717,7 +717,7 @@ export default function VisibilityAccount() {
             </>
           )}
       </main>
-      <footer className="va-workspace-footer"><span>Project Sapiens · Your customer workspace</span><nav aria-label="Workspace footer"><a href="mailto:tony@projectsapiens.xyz">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
+      <footer className="va-workspace-footer"><span>Project Sapiens · Your customer workspace</span><nav aria-label="Workspace footer"><a href="mailto:tony@projectsapiens.ai">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></footer>
     </div>
   );
 }

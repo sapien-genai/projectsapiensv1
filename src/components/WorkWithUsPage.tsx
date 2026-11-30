@@ -66,7 +66,7 @@ export default function WorkWithUsPage() {
     </Section>
     <Section label="Before we talk" title="A little context makes the first conversation useful.">
       <p>Send a short description of what you’re trying to build or improve, who it’s for, and where the project stands. If you have a target timeline or budget range, include it. Please keep credentials and confidential materials out of the initial inquiry.</p>
-      <p>Use the <a className={linkStyle} href="#contact">contact form</a> or email <a className={linkStyle} href="mailto:tony@projectsapiens.xyz">tony@projectsapiens.xyz</a>. We can determine fit and the right next step from there.</p>
+      <p>Use the <a className={linkStyle} href="#contact">contact form</a> or email <a className={linkStyle} href="mailto:tony@projectsapiens.ai">tony@projectsapiens.ai</a>. We can determine fit and the right next step from there.</p>
     </Section>
       <ClientInquiryForm previewOnly={import.meta.env.DEV} />
     </main>

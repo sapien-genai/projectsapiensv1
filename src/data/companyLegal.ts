@@ -15,7 +15,7 @@ export const companyLegal = {
         [
           "The price and scope shown at checkout apply to your purchase. The one-time fix package provides AI-generated website drafts, recommendations, and a publishing checklist based on your saved report. You are responsible for reviewing facts and publishing changes. It does not include website implementation, professional advice, or guaranteed placement, recommendations, traffic, or scores.",
           "Monthly tracking renews at the checkout price until canceled through the dashboard billing portal. Each paid monthly period includes one measurement of the saved question set across the listed assistants. Provider failures and configuration changes are shown in the results; failed tests are not scored as zero. Cancellation stops future renewals. Your saved results remain available in your account.",
-          "Payments are processed by Stripe. If a paid package cannot be delivered, contact tony@projectsapiens.xyz for recovery or a refund. Nothing in these terms limits rights you may have under applicable consumer law. Separate consulting or implementation work requires its own agreement."
+          "Payments are processed by Stripe. If a paid package cannot be delivered, contact tony@projectsapiens.ai for recovery or a refund. Nothing in these terms limits rights you may have under applicable consumer law. Separate consulting or implementation work requires its own agreement."
         ]
       ],
       [
@@ -67,7 +67,7 @@ export const companyLegal = {
       [
         "Contact",
         [
-          "For questions about these terms, contact Project Sapiens, Inc. at tony@projectsapiens.xyz."
+          "For questions about these terms, contact Project Sapiens, Inc. at tony@projectsapiens.ai."
         ]
       ]
     ]
@@ -103,7 +103,7 @@ export const companyLegal = {
         [
           "We use Supabase to authenticate accounts with Google or an email sign-in link, and to store your saved reports, fixed questions, monthly answers and citations, generated fix packages, and change notes. Google sign-in shares basic account information such as your email address. Your browser stores the authentication session and may temporarily store a report identifier so you can save it after signing in.",
           "Stripe processes payments and billing. We store payment and subscription identifiers and status, not your full card details. Paid fix packages use report information with OpenAI to generate draft improvements. Tracking sends your saved questions to OpenAI, Anthropic, and Google. These providers process that information under their own terms.",
-          "Dashboard records are restricted to your account and authorized service operations. The original free report remains a shareable report, as described above. Contact tony@projectsapiens.xyz to request account or report deletion; we may retain records required for billing, legal obligations, or dispute resolution."
+          "Dashboard records are restricted to your account and authorized service operations. The original free report remains a shareable report, as described above. Contact tony@projectsapiens.ai to request account or report deletion; we may retain records required for billing, legal obligations, or dispute resolution."
         ]
       ],
       [
@@ -146,7 +146,7 @@ export const companyLegal = {
         "Your choices and requests",
         [
           "You may choose not to submit an inquiry, leave optional fields blank, or contact us by email instead. Depending on your location and applicable law, you may have rights to access, correct, delete, or obtain a copy of your personal information, or to object to or restrict certain processing.",
-          "To make a request, email tony@projectsapiens.xyz. We may need to verify your identity and clarify your request before acting. We will respond as required by applicable law. Where applicable, you may also raise a concern with your local data-protection authority."
+          "To make a request, email tony@projectsapiens.ai. We may need to verify your identity and clarify your request before acting. We will respond as required by applicable law. Where applicable, you may also raise a concern with your local data-protection authority."
         ]
       ],
       [
@@ -159,7 +159,7 @@ export const companyLegal = {
         "Changes and contact",
         [
           "We will update this policy when our practices change and revise the date on this page. Where required, we will provide additional notice or obtain consent before a new use of personal information.",
-          "For privacy requests or questions, contact Project Sapiens, Inc. at tony@projectsapiens.xyz."
+          "For privacy requests or questions, contact Project Sapiens, Inc. at tony@projectsapiens.ai."
         ]
       ]
     ]

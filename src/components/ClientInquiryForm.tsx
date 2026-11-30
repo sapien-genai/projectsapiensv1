@@ -75,7 +75,7 @@ export default function ClientInquiryForm({ previewOnly = false, topic }: { prev
           </fieldset>
           {status === 'error' && <p role="alert" className="rounded-lg border border-red-800/30 p-4 text-sm text-red-900">{error}</p>}
         </form>}
-        <p className="mt-6 text-sm text-[#526055]">Prefer email? <a href="mailto:tony@projectsapiens.xyz" className="inline-block py-2 font-semibold underline underline-offset-4">tony@projectsapiens.xyz</a></p>
+        <p className="mt-6 text-sm text-[#526055]">Prefer email? <a href="mailto:tony@projectsapiens.ai" className="inline-block py-2 font-semibold underline underline-offset-4">tony@projectsapiens.ai</a></p>
       </div>
     </div>
   </section>;
