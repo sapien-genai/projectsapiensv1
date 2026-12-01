@@ -33,8 +33,10 @@ export default function OpenAISolutions({ overview = false }: { overview?: boole
         </div>
       </div>
     </div>
-    {!overview && <a className="sp-solution-cta font-semibold underline underline-offset-4" href="/ai-solutions/">Explore AI Solutions</a>}
-    <nav aria-label="AI Solutions capabilities" className="mt-8 flex flex-wrap gap-x-8 gap-y-4"><a className="sp-solution-cta" href="/custom-ai-agents/">Explore custom AI agent development <ArrowUpRight size={18} aria-hidden="true" /></a><a className="sp-solution-cta" href="/voice-ai-development/">Explore voice AI development <ArrowUpRight size={18} aria-hidden="true" /></a></nav>
-    <p className="sp-solution-note">Available as focused projects, fractional AI leadership, or ongoing advisory. We agree on scope, integrations, and platform requirements together.</p>
+    <div className="mt-12 border-t border-[#ddd] pt-8">
+      {/* A group, not a nav: the phone styles hide links inside nav elements for the collapsed header menu. */}
+      <div role="group" aria-label="AI Solutions capabilities" className="flex flex-wrap items-center gap-x-10 gap-y-4">{!overview && <a className="sp-solution-cta !mt-0 font-semibold" href="/ai-solutions/">Explore AI Solutions <ArrowUpRight size={18} aria-hidden="true" /></a>}<a className="sp-solution-cta !mt-0" href="/custom-ai-agents/">Custom AI agent development <ArrowUpRight size={18} aria-hidden="true" /></a><a className="sp-solution-cta !mt-0" href="/voice-ai-development/">Voice AI development <ArrowUpRight size={18} aria-hidden="true" /></a></div>
+      <p className="sp-solution-note !mt-5">Available as focused projects, fractional AI leadership, or ongoing advisory. We agree on scope, integrations, and platform requirements together.</p>
+    </div>
   </section>;
 }
