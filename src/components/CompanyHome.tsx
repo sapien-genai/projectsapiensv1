@@ -7,7 +7,6 @@ import VisibilityChecker from './VisibilityChecker';
 import OpenAISolutions from './OpenAISolutions';
 import ClientInquiryForm from './ClientInquiryForm';
 import HeroSculpture from './HeroSculpture';
-import FlockPass from './flock/FlockPass';
 import BirdGlyph from './flock/BirdGlyph';
 import { VISIBILITY_QUESTIONS, VISIBILITY_ASSISTANTS } from '../data/aiVisibility';
 import './CompanyHome.css';
@@ -43,7 +42,6 @@ export default function CompanyHome() {
 </section>
 </div>
 <section id="ai-visibility" aria-labelledby="ai-visibility-title" className="wrap relative border-t border-[#ddd] !py-16 md:!py-24">
-<FlockPass />
 <div className="sp-section-heading"><p className="sp-eyebrow">AI Visibility</p><h2 id="ai-visibility-title">Search ranks pages.<br />AI describes companies.</h2></div>
 <div className="grid gap-10 md:grid-cols-[.65fr_1.35fr] md:gap-[35px]">
 <div>
@@ -78,7 +76,7 @@ export default function CompanyHome() {
 <section className="work" id="work">
 <div className="wrap">
 <div className="section-top">
-<div className="eyebrow">03 / Out in the world</div>
+<div className="eyebrow">Out in the world</div>
 <h2>Ideas are good.<br />Built is better.</h2>
 </div>
 <div className="work-layout">
@@ -210,9 +208,8 @@ export default function CompanyHome() {
 <p className="mt-8 leading-relaxed text-[#555]">Explore <a className="underline underline-offset-4" href="/ai-visibility/">AI Visibility</a> to understand and improve how AI describes your business, or <a className="underline underline-offset-4" href="/ai-solutions/">AI Solutions</a> to build tools around the way you work; our <a className="underline underline-offset-4" href="/academy/login">academy</a> is a separate learning resource.</p>
 </section>
 <section id="company" className="section about relative">
-<FlockPass />
 <div>
-<div className="eyebrow">04 / The way we think</div>
+<div className="eyebrow">The way we think</div>
 <h2>Curious minds.<br />Working hands.</h2>
 </div>
 <div>
@@ -223,7 +220,7 @@ export default function CompanyHome() {
 </section>
 <section className="section" id="field-notes" style={{"paddingTop": "0"}}>
 <div className="section-top">
-<div className="eyebrow">05 / Field Notes</div>
+<div className="eyebrow">Field Notes</div>
 <div><h2>Thinking in public.</h2><a className="textlink" href="/field-notes/" style={{display: "inline-block", marginTop: "22px"}}>Explore all Field Notes <ArrowUpRight className="sp-inline-arrow" aria-hidden="true" /></a></div>
 </div>
 <div className="notes">
@@ -246,7 +243,6 @@ export default function CompanyHome() {
 </section>
 </div>
 <section className="engagement wrap relative">
-<FlockPass />
 <div className="eyebrow">Work with us</div>
 <h2>Experienced help.<br />The right level.</h2>
 <p>Project-based strategy and development, fractional AI leadership, and ongoing advisory.</p>
