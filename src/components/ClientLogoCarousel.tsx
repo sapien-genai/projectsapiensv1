@@ -10,7 +10,7 @@ const logos = [
   ['virginatlanticwhite.png', 'Virgin Atlantic'],
   ['broncoswhite.png', 'Denver Broncos'],
   ['cardinalswhite.png', 'Arizona Cardinals'],
-  ['kingswhite.png', 'LA Kings'],
+  ['kingswhite.png', 'Sacramento Kings'],
   ['baskinrobbinswhite.png', 'Baskin-Robbins'],
   ['publixwhite.png', 'Publix'],
   ['Anthropic_logo.svg.png', 'Anthropic'],
