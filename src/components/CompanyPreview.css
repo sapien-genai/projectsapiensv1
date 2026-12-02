@@ -56,3 +56,12 @@
   .sp-site .hero h1 { font-size: clamp(44px, 8vw, 64px); }
   .sp-site .motion-toggle { top: auto; bottom: 48px; }
 }
+
+/* Pronunciation demo waveform: breathes at rest, jitters on a guess, flows on the verified take. */
+.sp-site .wave i { transform-origin: center; animation: sp-wave-idle 3.2s ease-in-out infinite; transition: background-color .3s; }
+.sp-site .wave[data-state="guess"] i { background: #c8532a; animation: sp-wave-guess .38s steps(2, jump-none) infinite; }
+.sp-site .wave[data-state="verified"] i { background: #16745e; animation: sp-wave-verified .9s ease-in-out infinite; }
+@keyframes sp-wave-idle { 0%, 100% { transform: scaleY(.78); } 50% { transform: scaleY(1); } }
+@keyframes sp-wave-guess { 0% { transform: scaleY(.35); } 50% { transform: scaleY(1.05); } 100% { transform: scaleY(.6); } }
+@keyframes sp-wave-verified { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1.05); } }
+@media (prefers-reduced-motion: reduce) { .sp-site .wave i { animation: none !important; } }

@@ -1,3 +1,4 @@
+import PronunciationDemo from './PronunciationDemo';
 import ClientLogoCarousel from './ClientLogoCarousel';
 import CompanyFooter from './CompanyFooter';
 import { ArrowUpRight } from 'lucide-react';
@@ -81,99 +82,11 @@ export default function CompanyHome() {
 <div>
 <span className="eyebrow">Ongoing research / Pronunciation intelligence</span>
 <h3>Every name matters.</h3>
-<p>Exploring how speech systems can get people’s names right—with verified references and phoneme mappings.</p>
+<p>Speech systems guess at names they have not seen. We research how to give them verified references and phoneme mappings so they get people’s names right. Hear the difference on one NFL player’s name.</p>
 <a className="textlink" href="/field-notes/pronunciation-intelligence/">Inside the research <ArrowUpRight className="sp-inline-arrow" aria-hidden="true" /></a>
 </div>
 <div>
-<div className="wave" aria-hidden="true">
-<i style={{"height": "15px"}}>
-</i>
-<i style={{"height": "24px"}}>
-</i>
-<i style={{"height": "35px"}}>
-</i>
-<i style={{"height": "38px"}}>
-</i>
-<i style={{"height": "25px"}}>
-</i>
-<i style={{"height": "31px"}}>
-</i>
-<i style={{"height": "56px"}}>
-</i>
-<i style={{"height": "65px"}}>
-</i>
-<i style={{"height": "47px"}}>
-</i>
-<i style={{"height": "22px"}}>
-</i>
-<i style={{"height": "64px"}}>
-</i>
-<i style={{"height": "87px"}}>
-</i>
-<i style={{"height": "75px"}}>
-</i>
-<i style={{"height": "30px"}}>
-</i>
-<i style={{"height": "56px"}}>
-</i>
-<i style={{"height": "96px"}}>
-</i>
-<i style={{"height": "98px"}}>
-</i>
-<i style={{"height": "58px"}}>
-</i>
-<i style={{"height": "35px"}}>
-</i>
-<i style={{"height": "90px"}}>
-</i>
-<i style={{"height": "110px"}}>
-</i>
-<i style={{"height": "83px"}}>
-</i>
-<i style={{"height": "23px"}}>
-</i>
-<i style={{"height": "70px"}}>
-</i>
-<i style={{"height": "105px"}}>
-</i>
-<i style={{"height": "96px"}}>
-</i>
-<i style={{"height": "49px"}}>
-</i>
-<i style={{"height": "42px"}}>
-</i>
-<i style={{"height": "87px"}}>
-</i>
-<i style={{"height": "94px"}}>
-</i>
-<i style={{"height": "63px"}}>
-</i>
-<i style={{"height": "16px"}}>
-</i>
-<i style={{"height": "60px"}}>
-</i>
-<i style={{"height": "77px"}}>
-</i>
-<i style={{"height": "63px"}}>
-</i>
-<i style={{"height": "29px"}}>
-</i>
-<i style={{"height": "34px"}}>
-</i>
-<i style={{"height": "51px"}}>
-</i>
-<i style={{"height": "47px"}}>
-</i>
-<i style={{"height": "30px"}}>
-</i>
-<i style={{"height": "18px"}}>
-</i>
-<i style={{"height": "25px"}}>
-</i>
-<i style={{"height": "22px"}}>
-</i>
-</div>
-<div className="eyebrow" style={{"textAlign": "center"}}>Human detail. Technical depth.</div>
+<PronunciationDemo />
 </div>
 </div>
 </div>
