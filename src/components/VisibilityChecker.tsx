@@ -131,6 +131,7 @@ export default function VisibilityChecker({ openReportPage = false }: { openRepo
         <button className={buttonClass} type="submit" disabled={busy}>{busy ? 'Starting…' : 'Run the report'}<ArrowUpRight aria-hidden="true" size={18} /></button>
       </form>
       <p className="mt-3 text-sm text-[#526055]">Free. We send your address and public page text to OpenAI, Anthropic, and Google to run the test. <a className="underline underline-offset-4" href="/privacy/">Privacy Policy</a>.</p>
+      <p className="mt-3 text-sm text-[#526055]">Want to see one first? <a className="font-semibold text-[#172820] underline underline-offset-4" href="/ai-visibility/sample-report/">View a sample report</a>.</p>
     </>}
 
     {view.kind === 'running' && <div role="status" aria-live="polite">

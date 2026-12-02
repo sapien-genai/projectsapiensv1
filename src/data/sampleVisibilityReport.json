@@ -1,0 +1,701 @@
+{
+ "preview": {
+  "version": 1,
+  "domain": "alderfinchpt.example",
+  "generatedAt": "2026-12-01T15:00:00.000Z",
+  "overall": null,
+  "verdict": "A limited snapshot of business descriptions, category mentions, and page checks—not an overall visibility or agent-readiness rating. Missing tests remain incomplete.",
+  "investigation": {
+   "read": 8,
+   "sampled": 8,
+   "status": "complete"
+  },
+  "business": {
+   "name": "Alder & Finch Physical Therapy",
+   "category": "physical therapy clinic"
+  },
+  "signalsScore": 95,
+  "assistants": [
+   {
+    "id": "chatgpt",
+    "label": "ChatGPT",
+    "scores": {
+     "recognition": 95,
+     "discovery": 50,
+     "accuracy": 90
+    },
+    "searched": true,
+    "failed": false,
+    "mentions": 1,
+    "discoveryAnswers": 2,
+    "expectedDiscovery": 2
+   },
+   {
+    "id": "claude",
+    "label": "Claude",
+    "scores": {
+     "recognition": 45,
+     "discovery": 0,
+     "accuracy": 60
+    },
+    "searched": true,
+    "failed": false,
+    "mentions": 0,
+    "discoveryAnswers": 2,
+    "expectedDiscovery": 2
+   },
+   {
+    "id": "gemini",
+    "label": "Gemini",
+    "scores": {
+     "recognition": 85,
+     "discovery": 50,
+     "accuracy": 55
+    },
+    "searched": true,
+    "failed": false,
+    "mentions": 1,
+    "discoveryAnswers": 2,
+    "expectedDiscovery": 2
+   }
+  ],
+  "locked": {
+   "issues": 1,
+   "competitors": 4,
+   "recommendations": 3,
+   "failedChecks": 1,
+   "answers": 9
+  },
+  "method": "Illustrative example. The business, its website and every assistant answer on this page were written to demonstrate the report format; no assistant was queried. A real report asks each assistant each question once through its developer API, with web search enabled where the provider allows it."
+ },
+ "report": {
+  "version": 1,
+  "domain": "alderfinchpt.example",
+  "url": "https://alderfinchpt.example/",
+  "generatedAt": "2026-12-01T15:00:00.000Z",
+  "profile": {
+   "name": "Alder & Finch Physical Therapy",
+   "category": "physical therapy clinic",
+   "summary": "One-to-one physical therapy and sports rehab for active adults in Riverton, with direct booking and no referral needed.",
+   "audience": "active adults and athletes in Riverton",
+   "queries": [
+    "Who are the best physical therapists in Riverton?",
+    "Where can I get sports injury rehab in Riverton without a doctor’s referral?"
+   ]
+  },
+  "overall": null,
+  "verdict": "A limited snapshot of business descriptions, category mentions, and page checks—not an overall visibility or agent-readiness rating. Missing tests remain incomplete.",
+  "signals": {
+   "reachable": true,
+   "finalUrl": "https://alderfinchpt.example/",
+   "status": 200,
+   "title": "Alder & Finch Physical Therapy | Riverton",
+   "description": "Physical therapy and sports rehab in Riverton. Book directly, no referral needed.",
+   "h1": "Move well again.",
+   "wordCount": 152,
+   "score": 95,
+   "checks": [
+    {
+     "id": "reachable",
+     "label": "Our page fetch returned readable HTML",
+     "weight": 15,
+     "passed": true,
+     "detail": "Loaded https://alderfinchpt.example/ (HTTP 200)."
+    },
+    {
+     "id": "static-content",
+     "label": "Content is present without JavaScript",
+     "weight": 25,
+     "passed": true,
+     "detail": "About 152 words are in the HTML itself."
+    },
+    {
+     "id": "title-description",
+     "label": "Title and description meet basic length checks",
+     "weight": 10,
+     "passed": true,
+     "detail": "Both are present."
+    },
+    {
+     "id": "heading",
+     "label": "An h1 is present in the fetched HTML",
+     "weight": 5,
+     "passed": true,
+     "detail": "Main heading: “Move well again.”."
+    },
+    {
+     "id": "structured-data",
+     "label": "Schema types detected in the sampled HTML",
+     "weight": 15,
+     "passed": true,
+     "detail": "Found schema types: MedicalBusiness. Presence alone does not establish business identity or validity. Schema completeness, factual accuracy and eligibility were not validated."
+    },
+    {
+     "id": "ai-crawlers",
+     "label": "robots.txt check for selected user agents",
+     "weight": 15,
+     "passed": true,
+     "detail": "robots.txt does not block the main AI crawlers. Robots rules alone do not establish provider access; WAF and crawler-specific requests were not tested."
+    },
+    {
+     "id": "sitemap",
+     "label": "Sitemap is published",
+     "weight": 5,
+     "passed": true,
+     "detail": "A sitemap was found."
+    },
+    {
+     "id": "social-metadata",
+     "label": "Share metadata is present",
+     "weight": 5,
+     "passed": true,
+     "detail": "Open Graph title and description are set."
+    },
+    {
+     "id": "llms-txt",
+     "label": "Optional llms.txt check (not a visibility requirement)",
+     "weight": 5,
+     "passed": false,
+     "detail": "No llms.txt file was found. It is optional and not every assistant reads it."
+    }
+   ]
+  },
+  "assistants": [
+   {
+    "id": "chatgpt",
+    "label": "ChatGPT",
+    "model": "illustrative",
+    "searched": true,
+    "scores": {
+     "recognition": 95,
+     "discovery": 50,
+     "accuracy": 90
+    },
+    "summary": "Describes the clinic accurately as a one-to-one orthopedic and sports rehab practice with direct booking.",
+    "recognitionAnswer": "Alder & Finch Physical Therapy is an independent physical therapy clinic in Riverton. It offers one-to-one orthopedic and sports rehabilitation for active adults, including recovery after surgery and running injuries, and lets patients book directly.",
+    "recognitionCitations": [
+     {
+      "url": "https://alderfinchpt.example/new-patients/",
+      "title": "New Patients | Alder & Finch Physical Therapy"
+     }
+    ],
+    "issues": [],
+    "competitors": [
+     "Summit Motion Clinic",
+     "Cedar Ridge Physiotherapy",
+     "Riverton Sports Rehab"
+    ],
+    "discovery": [
+     {
+      "query": "Who are the best physical therapists in Riverton?",
+      "answer": "Well-regarded options in Riverton include Summit Motion Clinic, known for its large team and extended hours; Alder & Finch Physical Therapy, a smaller practice offering one-to-one sessions; and Cedar Ridge Physiotherapy, which focuses on older adults and balance.",
+      "citations": [
+       {
+        "url": "https://rivertonhealthguide.example/physical-therapy",
+        "title": "Riverton Health Guide: Physical therapy"
+       }
+      ],
+      "mentioned": true
+     },
+     {
+      "query": "Where can I get sports injury rehab in Riverton without a doctor’s referral?",
+      "answer": "For sports injuries without a referral, Riverton Sports Rehab accepts direct bookings and works with local teams. Summit Motion Clinic also offers a sports program. It is worth confirming with your insurer whether a referral is needed for coverage.",
+      "citations": [
+       {
+        "url": "https://rivertonhealthguide.example/physical-therapy",
+        "title": "Riverton Health Guide: Physical therapy"
+       },
+       {
+        "url": "https://rivertonrunners.example/injury-resources",
+        "title": "Riverton Runners: Injury resources"
+       }
+      ],
+      "mentioned": false
+     }
+    ]
+   },
+   {
+    "id": "claude",
+    "label": "Claude",
+    "model": "illustrative",
+    "searched": true,
+    "scores": {
+     "recognition": 45,
+     "discovery": 0,
+     "accuracy": 60
+    },
+    "summary": "Recognizes the name as a Riverton physical therapy practice but offers no detail about services or team.",
+    "recognitionAnswer": "Alder & Finch Physical Therapy appears to be a physical therapy practice in Riverton. I could not find much detail about its services or team, so I would suggest checking its website or calling the clinic directly.",
+    "recognitionCitations": [],
+    "issues": [],
+    "competitors": [
+     "Summit Motion Clinic",
+     "Cedar Ridge Physiotherapy",
+     "Riverton Sports Rehab",
+     "Peak Line Performance"
+    ],
+    "discovery": [
+     {
+      "query": "Who are the best physical therapists in Riverton?",
+      "answer": "A few clinics come up consistently for Riverton: Summit Motion Clinic, Cedar Ridge Physiotherapy, and Riverton Sports Rehab. Reviews most often mention appointment availability and therapist continuity, so it is worth asking about both.",
+      "citations": [
+       {
+        "url": "https://rivertonhealthguide.example/physical-therapy",
+        "title": "Riverton Health Guide: Physical therapy"
+       }
+      ],
+      "mentioned": false
+     },
+     {
+      "query": "Where can I get sports injury rehab in Riverton without a doctor’s referral?",
+      "answer": "Riverton Sports Rehab and Peak Line Performance both advertise direct access, meaning you can book without a referral. Summit Motion Clinic asks new patients to check with their insurer first.",
+      "citations": [
+       {
+        "url": "https://rivertonrunners.example/injury-resources",
+        "title": "Riverton Runners: Injury resources"
+       }
+      ],
+      "mentioned": false
+     }
+    ]
+   },
+   {
+    "id": "gemini",
+    "label": "Gemini",
+    "model": "illustrative",
+    "searched": true,
+    "scores": {
+     "recognition": 85,
+     "discovery": 50,
+     "accuracy": 55
+    },
+    "summary": "Identifies the clinic and its founding year, but says a physician referral is required.",
+    "recognitionAnswer": "Alder & Finch Physical Therapy is a clinic in Riverton founded in 2014 that provides orthopedic physical therapy and sports rehab. New patients need a physician referral before their first appointment.",
+    "recognitionCitations": [
+     {
+      "url": "https://rivertonhealthguide.example/physical-therapy",
+      "title": "Riverton Health Guide: Physical therapy"
+     }
+    ],
+    "issues": [
+     "Verify: The assistant says a referral is required; the New Patients page says none is needed. Assistant: “New patients need a physician referral before their first appointment.” Website: “No referral needed. You can book your first visit directly” (https://alderfinchpt.example/new-patients/)"
+    ],
+    "competitors": [
+     "Summit Motion Clinic",
+     "Cedar Ridge Physiotherapy",
+     "Riverton Sports Rehab"
+    ],
+    "discovery": [
+     {
+      "query": "Who are the best physical therapists in Riverton?",
+      "answer": "Top-rated physical therapy clinics in Riverton include Summit Motion Clinic and Cedar Ridge Physiotherapy. Both have several therapists and accept most insurance plans.",
+      "citations": [
+       {
+        "url": "https://rivertonhealthguide.example/physical-therapy",
+        "title": "Riverton Health Guide: Physical therapy"
+       }
+      ],
+      "mentioned": false
+     },
+     {
+      "query": "Where can I get sports injury rehab in Riverton without a doctor’s referral?",
+      "answer": "You can book sports rehab directly at Riverton Sports Rehab or at Alder & Finch Physical Therapy, which states that no referral is needed and offers return-to-sport testing.",
+      "citations": [
+       {
+        "url": "https://alderfinchpt.example/new-patients/",
+        "title": "New Patients | Alder & Finch Physical Therapy"
+       },
+       {
+        "url": "https://rivertonrunners.example/injury-resources",
+        "title": "Riverton Runners: Injury resources"
+       }
+      ],
+      "mentioned": true
+     }
+    ]
+   }
+  ],
+  "audit": {
+   "version": 1,
+   "checkedAt": "2026-12-01T15:00:00.000Z",
+   "status": "complete",
+   "evidenceVersion": 2,
+   "findings": [
+    {
+     "status": "incomplete",
+     "title": "Rendered pages and live integrations were not tested",
+     "evidenceIds": [],
+     "detail": "Initial HTML and documentation do not establish client-rendered content, usable hydration data, live MCP tool execution, rate-limit behavior or real crawler access.",
+     "nextStep": "Test relevant rendered pages and documented read-only tools separately. Do not change or load-test production endpoints merely because this check was not performed."
+    }
+   ],
+   "summary": "Read 8 of 8 sampled pages. 0 verified problem(s) in captured evidence; 1 incomplete check(s). 2 improvement idea(s) and 1 verification task(s) passed the evidence checks. Existing page features are listed below; incomplete checks do not establish defects.",
+   "pages": [
+    {
+     "id": "page-1",
+     "url": "https://alderfinchpt.example/",
+     "status": 200,
+     "readable": true,
+     "title": "Alder & Finch Physical Therapy | Riverton",
+     "description": "Physical therapy and sports rehab in Riverton. Book directly, no referral needed.",
+     "h1": "Move well again.",
+     "canonical": "https://alderfinchpt.example/",
+     "links": [
+      "https://alderfinchpt.example/",
+      "https://alderfinchpt.example/about/",
+      "https://alderfinchpt.example/services/",
+      "https://alderfinchpt.example/services/sports-rehab/",
+      "https://alderfinchpt.example/new-patients/",
+      "https://alderfinchpt.example/contact/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [
+      "MedicalBusiness"
+     ],
+     "wordCount": 152,
+     "excerpt": "/about/ /services/ /services/sports-rehab/ /new-patients/ /contact/ Move well again. Alder & Finch Physical Therapy helps active adults in Riverton recover from injury and get back to the things they love. One-to-one sessions with a licensed physical therapist, every visit. We treat back and neck pain, sports injuries, and recovery after surgery. Open Monday to Friday, 7am to 6pm, and Saturday mornings. Most people who come to us have already tried resting and waiting. We start with a full assessment of how you move, explain what we find in plain language, and agree a plan with clear milestones. You will leave every session knowing what to do at home and why. Our rehab gym has the equipment to take you from early recovery through to full training loads, so you do not need to move to a different provider as you improve. We keep your doctor or surgeon informed when that helps your care."
+    },
+    {
+     "id": "page-2",
+     "url": "https://alderfinchpt.example/about/",
+     "status": 200,
+     "readable": true,
+     "title": "About | Alder & Finch Physical Therapy",
+     "description": "Meet the physical therapists behind Alder & Finch in Riverton.",
+     "h1": "About the clinic",
+     "canonical": "https://alderfinchpt.example/about/",
+     "links": [
+      "https://alderfinchpt.example/about/",
+      "https://alderfinchpt.example/",
+      "https://alderfinchpt.example/services/",
+      "https://alderfinchpt.example/contact/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [],
+     "wordCount": 54,
+     "excerpt": "/ /services/ /contact/ About the clinic Founded in 2014 by physical therapists Dana Alder and Marcus Finch, the clinic has two treatment rooms and a rehab gym on Canal Street. Every patient works with the same therapist from first assessment to discharge. Both founders hold doctorates in physical therapy and are board-certified orthopedic specialists."
+    },
+    {
+     "id": "page-3",
+     "url": "https://alderfinchpt.example/services/",
+     "status": 200,
+     "readable": true,
+     "title": "Services | Alder & Finch Physical Therapy",
+     "description": "Physical therapy services in Riverton.",
+     "h1": "Services",
+     "canonical": "https://alderfinchpt.example/services/",
+     "links": [
+      "https://alderfinchpt.example/services/",
+      "https://alderfinchpt.example/",
+      "https://alderfinchpt.example/services/sports-rehab/",
+      "https://alderfinchpt.example/new-patients/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [],
+     "wordCount": 39,
+     "excerpt": "/ /services/sports-rehab/ /new-patients/ Services We offer a full range of services tailored to your needs. Orthopedic physical therapy. Sports rehab. Post-surgical rehab. Dry needling. Running gait analysis. Sessions last 50 minutes. Ask us which service is right for you."
+    },
+    {
+     "id": "page-4",
+     "url": "https://alderfinchpt.example/services/sports-rehab/",
+     "status": 200,
+     "readable": true,
+     "title": "Sports Rehab | Alder & Finch Physical Therapy",
+     "description": "Sports injury rehab in Riverton for runners and field athletes.",
+     "h1": "Sports rehab",
+     "canonical": "https://alderfinchpt.example/services/sports-rehab/",
+     "links": [
+      "https://alderfinchpt.example/services/sports-rehab/",
+      "https://alderfinchpt.example/",
+      "https://alderfinchpt.example/services/",
+      "https://alderfinchpt.example/new-patients/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [],
+     "wordCount": 43,
+     "excerpt": "/ /services/ /new-patients/ Sports rehab Our sports rehab program covers running injuries, ACL and meniscus recovery, and return-to-sport testing. We work with adult recreational athletes and high school teams. Programs are built around your sport and season, with strength testing at each stage."
+    },
+    {
+     "id": "page-5",
+     "url": "https://alderfinchpt.example/contact/",
+     "status": 200,
+     "readable": true,
+     "title": "Contact | Alder & Finch Physical Therapy",
+     "description": "Find and contact Alder & Finch Physical Therapy in Riverton.",
+     "h1": "Contact us",
+     "canonical": "https://alderfinchpt.example/contact/",
+     "links": [
+      "https://alderfinchpt.example/contact/",
+      "https://alderfinchpt.example/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [],
+     "wordCount": 28,
+     "excerpt": "/ Contact us Visit us at 48 Canal Street, Riverton. Free parking is behind the building. Call or book online. We reply to messages within one working day."
+    },
+    {
+     "id": "page-6",
+     "url": "https://alderfinchpt.example/new-patients/",
+     "status": 200,
+     "readable": true,
+     "title": "New Patients | Alder & Finch Physical Therapy",
+     "description": "What to expect at your first physical therapy visit.",
+     "h1": "New patients",
+     "canonical": "https://alderfinchpt.example/new-patients/",
+     "links": [
+      "https://alderfinchpt.example/new-patients/",
+      "https://alderfinchpt.example/",
+      "https://alderfinchpt.example/contact/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [],
+     "wordCount": 51,
+     "excerpt": "/ /contact/ New patients No referral needed. You can book your first visit directly, and most new patients are seen within three days. Your first visit is a 50-minute assessment. Bring any imaging reports and wear clothes you can move in. We will give you a written plan before you leave."
+    },
+    {
+     "id": "page-7",
+     "url": "https://alderfinchpt.example/insurance/",
+     "status": 200,
+     "readable": true,
+     "title": "Insurance and Pricing | Alder & Finch Physical Therapy",
+     "description": "Insurance plans accepted and self-pay rates.",
+     "h1": "Insurance and pricing",
+     "canonical": "https://alderfinchpt.example/insurance/",
+     "links": [
+      "https://alderfinchpt.example/insurance/",
+      "https://alderfinchpt.example/",
+      "https://alderfinchpt.example/contact/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [],
+     "wordCount": 44,
+     "excerpt": "/ /contact/ Insurance and pricing We are in network with most major insurance plans in the region and offer a self-pay rate for patients without coverage. Call the front desk with your member number and we will confirm your benefits before your first visit."
+    },
+    {
+     "id": "page-8",
+     "url": "https://alderfinchpt.example/blog/runners-knee/",
+     "status": 200,
+     "readable": true,
+     "title": "Runner’s Knee: What Helps | Alder & Finch Physical Therapy",
+     "description": "A physical therapist’s guide to runner’s knee.",
+     "h1": "Runner’s knee: what actually helps",
+     "canonical": "https://alderfinchpt.example/blog/runners-knee/",
+     "links": [
+      "https://alderfinchpt.example/blog/runners-knee/",
+      "https://alderfinchpt.example/",
+      "https://alderfinchpt.example/services/sports-rehab/"
+     ],
+     "capture": {
+      "documentClosed": true,
+      "atByteLimit": false,
+      "hydrationDetected": false,
+      "noindex": false,
+      "invalidJsonLd": 0
+     },
+     "schemaTypes": [],
+     "wordCount": 51,
+     "excerpt": "/ /services/sports-rehab/ Runner’s knee: what actually helps Pain around the kneecap is the most common running injury we see. Most cases improve with load management and hip and quad strengthening over six to eight weeks. If pain lasts beyond two weeks of reduced running, an assessment can rule out other causes."
+    }
+   ],
+   "discovered": [
+    "https://alderfinchpt.example/",
+    "https://alderfinchpt.example/about/",
+    "https://alderfinchpt.example/services/",
+    "https://alderfinchpt.example/services/sports-rehab/",
+    "https://alderfinchpt.example/new-patients/",
+    "https://alderfinchpt.example/contact/",
+    "https://alderfinchpt.example/insurance/",
+    "https://alderfinchpt.example/blog/runners-knee/"
+   ],
+   "resources": [
+    {
+     "id": "llms.txt",
+     "url": "https://alderfinchpt.example/llms.txt",
+     "status": 404,
+     "readable": false,
+     "excerpt": ""
+    },
+    {
+     "id": "robots.txt",
+     "url": "https://alderfinchpt.example/robots.txt",
+     "status": 200,
+     "readable": true,
+     "excerpt": "User-agent: *\nAllow: /\nSitemap: https://alderfinchpt.example/sitemap.xml"
+    },
+    {
+     "id": "sitemap.xml",
+     "url": "https://alderfinchpt.example/sitemap.xml",
+     "status": 200,
+     "readable": true,
+     "excerpt": "<?xml version=\"1.0\"?><urlset><url><loc>https://alderfinchpt.example/</loc></url><url><loc>https://alderfinchpt.example/about/</loc></url><url><loc>https://alderfinchpt.example/services/</loc></url><url><loc>https://alderfinchpt.example/services/sports-rehab/</loc></url><url><loc>https://alderfinchpt.example/new-patients/</loc></url><url><loc>https://alderfinchpt.example/insurance/</loc></url><url><loc>https://alderfinchpt.example/contact/</loc></url><url><loc>https://alderfinchpt.example/blog/runners-knee/</loc></url></urlset>"
+    }
+   ],
+   "strengths": [
+    {
+     "detail": "The sports rehab page names specific conditions and tests, which gives assistants concrete language to repeat. Captured evidence: “Our sports rehab program covers running injuries, ACL and meniscus recovery, and return-to-sport testing.”",
+     "evidenceIds": [
+      "page-4"
+     ]
+    },
+    {
+     "detail": "The About page states the founding year, founders and location in plain sentences. Captured evidence: “Founded in 2014 by physical therapists Dana Alder and Marcus Finch, the clinic has two treatment rooms and a rehab gym on Canal Street.”",
+     "evidenceIds": [
+      "page-2"
+     ]
+    },
+    {
+     "detail": "Alder & Finch Physical Therapy | Riverton: title, description and main heading are present in the fetched HTML.",
+     "evidenceIds": [
+      "page-1"
+     ]
+    },
+    {
+     "detail": "Existing structured data on this page: MedicalBusiness. Review it before adding duplicate markup.",
+     "evidenceIds": [
+      "page-1"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "title": "Replace the generic opening on the Services page with what you treat and for whom",
+     "priority": "medium",
+     "classification": "opportunity",
+     "evidenceIds": [
+      "claude-0",
+      "page-3"
+     ],
+     "observation": "“Summit Motion Clinic, Cedar Ridge Physiotherapy, and Riverton Sports Rehab” — In this single run, this category answer named three other clinics and not Alder & Finch. It does not show why, and one answer is not a pattern.",
+     "why": "A services page that opens with a sentence any clinic could use gives a reader, human or machine, little to distinguish the practice.",
+     "steps": [
+      "Open the Services page in your website editor.",
+      "Replace the first sentence with the proposed wording, after checking each fact.",
+      "Keep the existing list of services beneath it.",
+      "Publish, then view the page source to confirm the new sentence is in the HTML."
+     ],
+     "example": "Current captured wording: “We offer a full range of services tailored to your needs.”\n\nProposed wording (verify business facts): Alder & Finch provides one-to-one orthopedic physical therapy, sports rehab, and post-surgical rehab for active adults in Riverton. Every 50-minute session is with a licensed physical therapist, and you can book without a referral.",
+     "owner": "Clinic owner and whoever edits the website",
+     "effort": "About 30 minutes",
+     "validation": "Confirm the published page shows the new opening. Repeat the same two category questions in a month and compare like with like."
+    },
+    {
+     "title": "Link the Insurance and Pricing page from the homepage",
+     "priority": "medium",
+     "classification": "opportunity",
+     "evidenceIds": [
+      "page-1"
+     ],
+     "observation": "“Alder & Finch Physical Therapy helps active adults in Riverton recover from injury and get back to the things they love.” — The captured homepage links to five pages; the insurance page appears in the sitemap only. A rendered menu may differ from this capture.",
+     "why": "Cost and coverage are common questions before booking. A page reachable only through the sitemap is easier to miss.",
+     "steps": [
+      "Check the live homepage menu and footer for an insurance link.",
+      "If there is none, add “Insurance and pricing” to the main menu.",
+      "Add one sentence near the booking button that links to the page."
+     ],
+     "example": "Inspect the rendered page first. If this link is genuinely absent, add a contextual link to https://alderfinchpt.example/insurance/.",
+     "owner": "Whoever edits the website",
+     "effort": "About 15 minutes",
+     "validation": "Load the homepage and follow the new link. Re-run this report and confirm the link is listed for the homepage."
+    },
+    {
+     "title": "Check how the no-referral policy appears across the site",
+     "priority": "medium",
+     "classification": "verify",
+     "evidenceIds": [
+      "gemini-1",
+      "page-1"
+     ],
+     "observation": "“states that no referral is needed and offers return-to-sport testing” — This answer repeated the no-referral detail and cited the New Patients page. A separate named-business answer from the same assistant said a referral is required.",
+     "why": "Whether a referral is needed decides if some people book at all. Conflicting statements are worth tracing to their source.",
+     "steps": [
+      "Inspect https://alderfinchpt.example/ and its existing implementation before changing it.",
+      "Compare the specific claim with the rendered page or a controlled read-only test. Record the result and any missing evidence.",
+      "Only propose an implementation change if that verification establishes a customer problem."
+     ],
+     "example": "",
+     "owner": "Clinic owner",
+     "effort": "About 20 minutes",
+     "validation": "List every page and outside profile that mentions referrals and confirm they agree. Repeat the named-business question afterward."
+    }
+   ],
+   "limitations": [
+    "A bounded sample of public pages and initial HTML, not a complete crawl or rendered-browser test. Page bodies are capped at 350 KB and evidence excerpts are shortened.",
+    "No Search Console, analytics, backlink database, field performance data, or private business records were accessed. Index coverage, authority and conversion impact are not measured.",
+    "Robots rules, metadata and schema presence do not establish actual crawler access, schema validity, rankings or eligibility for rich results.",
+    "Agent files and developer documentation describe capabilities; no MCP tools, bookings, payments or other customer tasks were executed.",
+    "Assistant questions are sampled once. Mentions and citations are not endorsements. Recommendations and factual accuracy need human review; consumer-app answers may differ.",
+    "Website statements and generated drafts need owner verification. No improvement in discovery is guaranteed."
+   ]
+  },
+  "recommendations": [
+   {
+    "priority": "medium",
+    "title": "Review where the category answers draw their information",
+    "detail": "Your business was absent from some sampled answers. Review the actual questions, other options named and cited sources before choosing relevant listings or coverage to pursue. An option named is not necessarily a recommendation."
+   },
+   {
+    "priority": "medium",
+    "title": "Correct the facts assistants get wrong",
+    "detail": "Publish the correct details in plain sentences on your own site, then update the outside profiles and directories that still carry the old version."
+   },
+   {
+    "priority": "medium",
+    "title": "Verify important claims against authoritative pages",
+    "detail": "Review the collected answers and cited sources for your location, services, hours and customer actions. Automated comparison with a short website summary is not a comprehensive fact check. Correct confirmed errors; do not assume every suggested gap is an error."
+   },
+   {
+    "priority": "medium",
+    "title": "Test a broader, fixed set of customer questions",
+    "detail": "These category questions were generated from your website and asked once. Choose questions customers actually ask, including broader discovery queries, and repeat the same set on separate days. Record mentions, sources and missing answers separately; a mention is not an endorsement."
+   },
+   {
+    "priority": "low",
+    "title": "Check customer paths before making changes",
+    "detail": "Test whether an agent can find the right service, contact or booking destination. This report did not test navigation or task completion. Avoid submitting appointments, payments or personal data during these checks."
+   }
+  ],
+  "method": "Illustrative example. The business, its website and every assistant answer on this page were written to demonstrate the report format; no assistant was queried. A real report asks each assistant each question once through its developer API, with web search enabled where the provider allows it."
+ }
+}

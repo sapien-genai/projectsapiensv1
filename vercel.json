@@ -61,6 +61,14 @@
       "destination": "/share-pages/about.html"
     },
     {
+      "source": "/ai-visibility/sample-report",
+      "destination": "/share-pages/ai-visibility-sample-report.html"
+    },
+    {
+      "source": "/ai-visibility/sample-report/",
+      "destination": "/share-pages/ai-visibility-sample-report.html"
+    },
+    {
       "source": "/ai-visibility",
       "destination": "/share-pages/ai-visibility.html"
     },
