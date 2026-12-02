@@ -123,6 +123,7 @@ export default function VisibilityChecker({ openReportPage = false }: { openRepo
         <button className={buttonClass} type="submit" disabled={busy}>{busy ? 'Starting…' : 'Run the report'}<ArrowUpRight aria-hidden="true" size={18} /></button>
       </form>
       <p className="mt-3 text-sm text-[#526055]">Free. We send your address and public page text to OpenAI, Anthropic, and Google to run the test. <a className="underline underline-offset-4" href="/privacy/">Privacy Policy</a>.</p>
+      <p className="mt-3 text-sm text-[#526055]">Want to see one first? <a className="font-semibold text-[#172820] underline underline-offset-4" href="/ai-visibility/sample-report/">View a sample report</a>.</p>
     </>}
 
     {view.kind === 'running' && <div role="status" aria-live="polite">
@@ -154,7 +155,7 @@ export function Results({ preview, report, busy, onUnlock, onReset }: { preview:
     <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
       <div>
         <h2 id="instant-report-title" className="text-2xl font-semibold tracking-tight md:text-3xl">{preview.business.name || preview.domain}</h2>
-        <p className="mt-1 text-sm text-[#526055]">{preview.domain}{preview.business.category && ` · ${preview.business.category}`} · {new Date(preview.generatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        <p suppressHydrationWarning className="mt-1 text-sm text-[#526055]">{preview.domain}{preview.business.category && ` · ${preview.business.category}`} · {new Date(preview.generatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
       </div>
       <button type="button" onClick={onReset} className="text-sm font-semibold underline underline-offset-4">Check another site</button>
     </div>
