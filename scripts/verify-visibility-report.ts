@@ -253,3 +253,6 @@ console.log('Verified public Beacon addresses, unavailable checks, ungraded answ
   assert.equal(r.assistants[0].issues.length,1);
   assert.ok(r.assistants[0].issues[0].includes('Family dentistry in Kansas City'));
 }
+
+// The plain-language summary that leads every report has its own cases.
+await import('./verify-visibility-findings.ts');

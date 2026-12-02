@@ -1,4 +1,4 @@
-// Checks the plain-language summary that leads every report. Run with: npm run check:visibility
+// Checks the plain-language summary that leads every report. Runs as part of npm run check:visibility (imported by verify-visibility-report.ts).
 import assert from 'node:assert/strict';
 import { summarize } from '../src/components/visibility/findings.ts';
 import type { ReportPreview } from '../supabase/functions/visibility-report/core/types.ts';
