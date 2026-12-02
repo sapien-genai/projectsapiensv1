@@ -19,6 +19,9 @@ Deno.test('cached start, locked preview, unlock, status, and failed quota reserv
   let roleError = false;
   let reservation: Record<string, unknown> = {};
   let limit: string | null = null;
+  const siteverify: URLSearchParams[] = [];
+  let botDown = false;
+  let botHostname = 'www.projectsapiens.ai';
   const originalFetch = globalThis.fetch;
   const background: Promise<unknown>[] = [];
   const originalRuntime = globalThis.EdgeRuntime;
@@ -26,6 +29,11 @@ Deno.test('cached start, locked preview, unlock, status, and failed quota reserv
   globalThis.fetch = async (input, init) => {
     const url = String(input);
     const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json'}});
+    if (url === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
+      const form = new URLSearchParams(String(init?.body)); siteverify.push(form);
+      if (botDown) throw new Error('Cloudflare unreachable');
+      return json({success: form.get('response') === 'good-token' && form.get('secret') === 'bot-secret', hostname: botHostname});
+    }
     if (url.endsWith('/auth/v1/user')) return invalidAuth ? json({message:'Invalid token'},401) : json({id:'22222222-2222-4222-8222-222222222222'});
     if (url.includes('/admin_roles?')) return roleError ? json({message:'Unavailable'},503) : json(admin ? {role:'super_admin'} : null);
     if (url.endsWith('/rpc/reserve_visibility_report')) { reservation = JSON.parse(String(init?.body)); return failReservation ? json({message: 'DB down'}, 503) : json(limit ? {limit} : row); }
@@ -91,8 +99,37 @@ Deno.test('cached start, locked preview, unlock, status, and failed quota reserv
     failReservation = true;
     assert.equal((await call({action:'start',url:'acme.com'})).status,500);
     assert.equal((await call({action:'start',url:'acme.com'},'https://attacker.example')).status,403);
+    // Bot check: off until a secret is configured, then required on every public start.
+    failReservation = false; limit = null;
+    assert.equal(siteverify.length, 0, 'Cloudflare is not contacted while the check is off');
+    Deno.env.set('TURNSTILE_SECRET_KEY', 'bot-secret');
+    reservation = {};
+    const blocked = await call({action:'start',url:'acme.com'});
+    assert.equal(blocked.status, 403);
+    assert.ok((await blocked.json()).error.includes('person'));
+    assert.equal(siteverify.length, 0, 'A missing token is refused without a network call');
+    assert.equal((await call({action:'start',url:'acme.com',turnstileToken:'bad-token'})).status, 403);
+    assert.equal((await call({action:'start',url:'acme.com',turnstileToken:'x'.repeat(2049)})).status, 403);
+    assert.deepEqual(reservation, {}, 'A refused request never reserves a report');
+    assert.equal((await call({action:'start',url:'acme.com',turnstileToken:'good-token'})).status, 200);
+    assert.equal(siteverify.at(-1)!.get('secret'), 'bot-secret');
+    assert.equal(siteverify.at(-1)!.get('response'), 'good-token');
+    botDown = true;
+    assert.equal((await call({action:'start',url:'acme.com',turnstileToken:'good-token'})).status, 403, 'Fails closed when Cloudflare cannot be reached');
+    botDown = false;
+    Deno.env.set('TURNSTILE_HOSTNAMES', 'www.projectsapiens.ai, projectsapiens.ai');
+    assert.equal((await call({action:'start',url:'acme.com',turnstileToken:'good-token'})).status, 200);
+    botHostname = 'elsewhere.example';
+    assert.equal((await call({action:'start',url:'acme.com',turnstileToken:'good-token'})).status, 403, 'A token issued on another site is refused');
+    botHostname = 'www.projectsapiens.ai';
+    // Signed-in admins and reads of existing reports are not challenged.
+    const checksBefore = siteverify.length;
+    assert.equal((await freshCall()).status, 200);
+    assert.equal((await call({action:'status',id:row.id})).status, 200);
+    assert.equal(siteverify.length, checksBefore);
     await Promise.all(background);
   } finally {
+    Deno.env.delete('TURNSTILE_SECRET_KEY'); Deno.env.delete('TURNSTILE_HOSTNAMES');
     globalThis.fetch = originalFetch;
     globalThis.EdgeRuntime = originalRuntime;
     names.forEach((name,index) => previous[index] === undefined ? Deno.env.delete(name) : Deno.env.set(name, previous[index]!));
