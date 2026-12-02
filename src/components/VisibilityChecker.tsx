@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Loader2, Lock } from 'lucide-react';
 import Flock from './flock/Flock';
 import WebsiteDiagnosis from './visibility/WebsiteDiagnosis';
 import { DiscoveryScoreCard, DiscoveryScoreJourney } from './visibility/DiscoveryScore';
+import FindingsSummary from './visibility/FindingsSummary';
 import { downloadReport } from './visibility/reportDownload';
 import type { Report, ReportPreview } from '../../supabase/functions/visibility-report/core/types';
 
@@ -154,15 +155,15 @@ export function Results({ preview, report, busy, onUnlock, onReset }: { preview:
     <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
       <div>
         <h2 id="instant-report-title" className="text-2xl font-semibold tracking-tight md:text-3xl">{preview.business.name || preview.domain}</h2>
-        <p className="mt-1 text-sm text-[#526055]">{preview.domain}{preview.business.category && ` · ${preview.business.category}`} · {new Date(preview.generatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        <p suppressHydrationWarning className="mt-1 text-sm text-[#526055]">{preview.domain}{preview.business.category && ` · ${preview.business.category}`} · {new Date(preview.generatedAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })}</p>
       </div>
       <button type="button" onClick={onReset} className="text-sm font-semibold underline underline-offset-4">Check another site</button>
     </div>
+    <FindingsSummary preview={preview} />
     <div className="mt-8 grid gap-8 md:grid-cols-[auto_1fr_auto] md:items-center">
-      <div><p className="text-2xl font-semibold">What this check observed</p><p className="mt-3 max-w-2xl text-[#526055]">One business-description question and up to two website-derived category questions per assistant, asked once. {preview.investigation ? `${preview.investigation.read}/${preview.investigation.sampled} sampled pages read, with ${preview.investigation.status === 'partial' ? 'a partial' : 'an automated'} website investigation and action plan.` : 'A page fetch and basic HTML checks.'} Website checks and recognition do not contribute to the discovery score.</p></div>
+      <div><p className="text-lg font-semibold">How this was measured</p><p className="mt-3 max-w-2xl text-[#526055]">One business-description question and up to two website-derived category questions per assistant, asked once. {preview.investigation ? `${preview.investigation.read}/${preview.investigation.sampled} sampled pages read, with ${preview.investigation.status === 'partial' ? 'a partial' : 'an automated'} website investigation and action plan.` : 'A page fetch and basic HTML checks.'} Website checks and recognition do not contribute to the discovery score.</p></div>
       <Flock formation="cluster" count={34} size={6} cohesion={.5} className="hidden h-32 w-56 md:block" />
     </div>
-    <DiscoveryScoreCard rows={preview.assistants} eligible={report ? report.signals.reachable : preview.signalsScore !== null} />
     <p className="mt-8 text-sm text-[#526055]">Observed mentions and limited automated assessments—not recommendations or verified accuracy.</p><p className="mt-2 text-xs text-[#526055] md:hidden">Scroll the table sideways to see every assessment.</p>
     <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Assistant evidence table">
       <table className="w-full min-w-[420px] border-collapse text-left text-sm">
@@ -178,6 +179,7 @@ export function Results({ preview, report, busy, onUnlock, onReset }: { preview:
         </tr>)}</tbody>
       </table>
     </div>
+    <DiscoveryScoreCard rows={preview.assistants} eligible={report ? report.signals.reachable : preview.signalsScore !== null} />
     <div className="mt-6 rounded-xl border border-[#172820]/15 p-5 text-sm text-[#526055]"><h3 className="font-semibold text-[#172820]">What this does not establish</h3><p className="mt-2">Mention detection checks the business name or matching website domain in the answer or its sources; a parent-domain citation may not identify the specific location. Mentions may be positive, neutral, or negative. We did not grade endorsement, ranking, or suitability. Identity and fact assessments compare answers with captured website information; an omitted detail alone does not establish a factual error. Broader discovery, independently verified accuracy, access by every crawler, and successful customer tasks remain untested. The questions are not an independent sample of your market.</p></div>
 
     {!report && <div className="mt-8 rounded-xl border border-[#172820]/15 bg-[#f4f2ec] p-6 md:p-8">
