@@ -6,6 +6,7 @@ import { DiscoveryScoreCard, DiscoveryScoreJourney } from './visibility/Discover
 import FindingsSummary from './visibility/FindingsSummary';
 import { downloadReport } from './visibility/reportDownload';
 import type { Report, ReportPreview } from '../../supabase/functions/visibility-report/core/types';
+import TurnstileWidget, { TURNSTILE_SITE_KEY, type TurnstileHandle } from './visibility/TurnstileWidget';
 
 /**
  * The instant AI visibility report: enter a site, watch it run, see scores,
@@ -51,6 +52,9 @@ export default function VisibilityChecker({ openReportPage = false }: { openRepo
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const started = useRef(0);
+  // Bot check: only present when a Turnstile site key is configured.
+  const [botToken, setBotToken] = useState('');
+  const botCheck = useRef<TurnstileHandle>(null);
 
   const show = useCallback((result: ApiResult) => {
     if (result.error || !result.id || result.status === 'failed') { setError(result.error ?? 'We could not finish this report. Please try again.'); setView({ kind: 'idle' }); return; }
@@ -85,8 +89,10 @@ export default function VisibilityChecker({ openReportPage = false }: { openRepo
   async function start(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    if (TURNSTILE_SITE_KEY && !botToken) { setError('We are still running a quick security check. Give it a moment, then try again.'); return; }
     setBusy(true); setError(''); started.current = Date.now();
-    const result = await api({ action: 'start', url: String(data.get('url') ?? ''), website: String(data.get('website') ?? '') });
+    const result = await api({ action: 'start', url: String(data.get('url') ?? ''), website: String(data.get('website') ?? ''), ...(botToken ? { turnstileToken: botToken } : {}) });
+    botCheck.current?.reset(); // a token can be used once
     if (openReportPage && result.id && !result.error && result.status !== 'failed') {
       window.location.assign(`/ai-visibility/?report=${encodeURIComponent(result.id)}#instant-report`);
       return;
@@ -117,8 +123,9 @@ export default function VisibilityChecker({ openReportPage = false }: { openRepo
     {view.kind === 'idle' && <>
       <h2 id="instant-report-title" className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">See what AI says about your business.</h2>
       <p className="mt-3 max-w-2xl leading-relaxed text-[#526055]">Enter your website. We read a sample of public pages, ask ChatGPT, Claude, and Gemini about you and your category, and build a practical action plan. Allow a few minutes.</p>
-      <form onSubmit={start} className="mt-6 flex max-w-2xl flex-col gap-3 sm:flex-row" aria-label="Run an instant AI visibility report">
+      <form onSubmit={start} className="mt-6 flex max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap" aria-label="Run an instant AI visibility report">
         <div className="hidden" aria-hidden="true"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+        {TURNSTILE_SITE_KEY && <div className="order-last sm:basis-full"><TurnstileWidget ref={botCheck} onToken={setBotToken} /><p className="text-xs text-[#526055]">Protected against automated use by Cloudflare Turnstile. <a className="underline" href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare privacy policy</a>.</p></div>}
         <label className="sr-only" htmlFor="visibility-url">Your website address</label>
         <input className={inputClass} id="visibility-url" name="url" type="text" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="yourbusiness.com" required maxLength={300} />
         <button className={buttonClass} type="submit" disabled={busy}>{busy ? 'Starting…' : 'Run the report'}<ArrowUpRight aria-hidden="true" size={18} /></button>

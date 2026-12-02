@@ -51,6 +51,8 @@ The site change is inert until these are done in the Supabase project the academ
 | `VISIBILITY_ALLOWED_ORIGINS` | none | Extra allowed origins, comma separated. The production domains, localhost and `*.vercel.app` are already allowed. |
 | `VISIBILITY_LEAD_FORWARD_URL` | `https://tonymarks.com/` | Each unlock posts to the same existing Netlify contact intake used by `/api/client-inquiry`. Override only to another compatible intake. |
 | `VISIBILITY_LEAD_FORM_NAME` | `contact` | Form name used with the setting above |
+| `TURNSTILE_SECRET_KEY` | none | Turns on the bot check (see below). Without it the check is off. |
+| `TURNSTILE_HOSTNAMES` | none | Optional, comma separated (`www.projectsapiens.ai,projectsapiens.ai`). Tokens issued on any other hostname are refused. |
 
 If a default model name is not available on your account, the assistant shows as "could not be tested"; set the matching secret to a model you have.
 
@@ -61,6 +63,16 @@ With all three providers configured, each new report makes nine search-enabled a
 Protections: origin check, honeypot field, per-visitor limit, global daily cap, and domain reuse. Quota checks and insertion execute under one transaction-level database lock; database errors fail closed before paid work starts. There is no CAPTCHA. The origin check and per-visitor limit can be bypassed by a determined script; the global cap is what bounds spend.
 
 The fetcher only requests public http(s) hosts on standard ports, re-validates every redirect hop, resolves DNS and refuses private addresses, and caps response size. It does not pin the resolved address for the request itself.
+
+### Bot check (Cloudflare Turnstile)
+
+Off by default. To turn it on:
+
+1. In the Cloudflare dashboard, create a free Turnstile widget for `projectsapiens.ai` and `www.projectsapiens.ai` (Managed mode). It gives a site key and a secret key.
+2. Vercel: add `VITE_TURNSTILE_SITE_KEY` (the site key) and redeploy. The form then loads the widget, which stays invisible unless Cloudflare wants a click.
+3. Supabase: add the secret `TURNSTILE_SECRET_KEY` (the secret key) and redeploy `visibility-report`.
+
+Do step 2 before step 3. Once the secret is set, every public `start` must carry a token Cloudflare accepts or it is refused with 403 before any quota is reserved or AI call is made; if Cloudflare cannot be reached the request is also refused. Signed-in admin fresh runs, `status` and `unlock` are not challenged. Removing the secret turns the check off again. Vercel preview deployments only pass if their hostname is on the widget's list.
 
 ## Leads
 

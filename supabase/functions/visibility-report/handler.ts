@@ -29,6 +29,29 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
 
 const supabase = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
 
+/**
+ * Cloudflare Turnstile check on public report starts. Off until TURNSTILE_SECRET_KEY is set.
+ * Fails closed: without a token Cloudflare accepts, no paid work starts.
+ * Read at call time so the check can be switched on without redeploying code.
+ */
+async function passesBotCheck(req: Request, body: Record<string, unknown>): Promise<boolean> {
+  const secret = env("TURNSTILE_SECRET_KEY");
+  if (!secret) return true;
+  const token = typeof body.turnstileToken === "string" ? body.turnstileToken : "";
+  if (!token || token.length > 2048) return false;
+  try {
+    const form = new URLSearchParams({ secret, response: token });
+    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim();
+    if (ip) form.set("remoteip", ip);
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form, signal: AbortSignal.timeout(8000) });
+    const result = await response.json();
+    if (result?.success !== true) return false;
+    // Optional: only accept tokens issued on our own pages.
+    const hostnames = env("TURNSTILE_HOSTNAMES").split(",").map(host => host.trim().toLowerCase()).filter(Boolean);
+    return !hostnames.length || hostnames.includes(String(result.hostname ?? "").toLowerCase());
+  } catch { return false; }
+}
+
 function originAllowed(origin: string | null): origin is string {
   if (!origin) return false;
   if (ALLOWED_ORIGINS.has(origin)) return true;
@@ -107,6 +130,8 @@ async function start(req: Request, body: Record<string, unknown>) {
     // Server-verified admins may run paid fresh checks beyond public daily caps.
     ipHash = `admin:${auth.user.id}`;
   }
+  // Signed-in admins running a fresh report are already verified; everyone else passes the bot check first.
+  if (!fresh && !(await passesBotCheck(req, body))) return { status: 403, data: { error: "We could not confirm this request came from a person. Please reload the page and try again." } };
   // Only the verified fresh-admin branch bypasses reservation quotas. Public
   // requests retain the atomic database reservation and its existing accounting.
   const { data, error } = fresh
