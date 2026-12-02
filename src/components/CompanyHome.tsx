@@ -36,6 +36,7 @@ export default function CompanyHome() {
 <a className="pill" href="#instant-report">Get your free AI report</a>
 <a className="textlink" href="#contact">Discuss a project</a>
 </div>
+<p className="!mt-7 max-w-md !text-sm !leading-relaxed text-[#555]">The studio behind the first official AI agent for the Olympic Games, with AI built for NBA and NFL teams. <a className="font-semibold text-[#111] underline underline-offset-4" href="/about/">See our record</a></p>
 </div>
 </div>
 <HeroSculpture />
