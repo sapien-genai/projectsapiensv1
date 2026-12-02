@@ -13,7 +13,7 @@ import './CompanyHome.css';
 import './CompanyPreview.css';
 
 export default function CompanyHome() {
- useEffect(() => { document.title = 'Project Sapiens — AI Visibility & AI Solutions'; document.querySelector('meta[name="description"]')?.setAttribute('content', 'Understand how AI sees your business with a free AI visibility report. Build practical AI solutions for your workflows, customers, and products.'); }, []);
+ useEffect(() => { document.title = 'Project Sapiens — Custom AI Solutions'; document.querySelector('meta[name="description"]')?.setAttribute('content', 'Custom AI solutions for your workflows, customer experience, and products, from the studio behind the first official AI agent for the Olympic Games. Free AI visibility report included.'); }, []);
  return <div className="company-site sp-site">
 <a className="sp-skip" href="#main">Skip to content</a>
 <CompanyHeader/>
@@ -31,32 +31,17 @@ export default function CompanyHome() {
 </h1>
 <div className="hero-bottom">
 <div>
-<p className="intro">Understand how AI sees your company—and build practical solutions that help your business move forward. Start with a free AI visibility report, or talk to us about a workflow, customer experience, or product.</p>
+<p className="intro">We design and build custom AI solutions for your workflows, customer experience, and products, from strategy through to a shipped product.</p>
 <div className="hero-ctas">
-<a className="pill" href="#instant-report">Get your free AI report</a>
-<a className="textlink" href="#contact">Discuss a project</a>
+<a className="pill" href="#contact">Discuss a project</a>
+<a className="textlink" href="#solutions">See what we build</a>
 </div>
+<p className="!mt-7 max-w-md !text-sm !leading-relaxed text-[#555]">The studio behind the first official AI agent for the Olympic Games, with AI built for NBA and NFL teams. <a className="font-semibold text-[#111] underline underline-offset-4" href="/about/">See our record</a></p>
 </div>
 </div>
 <HeroSculpture />
 </section>
 </div>
-<section id="ai-visibility" aria-labelledby="ai-visibility-title" className="wrap relative border-t border-[#ddd] !py-16 md:!py-24">
-<div className="sp-section-heading"><p className="sp-eyebrow">AI Visibility</p><h2 id="ai-visibility-title">Search ranks pages.<br />AI describes companies.</h2></div>
-<div className="grid gap-10 md:grid-cols-[.65fr_1.35fr] md:gap-[35px]">
-<div>
-<p className="max-w-sm leading-relaxed text-[#555]">People ask {VISIBILITY_ASSISTANTS.slice(0, -1).join(', ')}, and {VISIBILITY_ASSISTANTS[VISIBILITY_ASSISTANTS.length - 1]} who to hire and what to buy. We test what those assistants say about your business, and show you what to change.</p>
-</div>
-<ol className="grid list-none gap-px border border-[#e2e5df] bg-[#e2e5df] p-0 sm:grid-cols-2">
-{VISIBILITY_QUESTIONS.map((item, i) => <li key={item.name} className="bg-white p-7">
-<small className="text-[11px] uppercase tracking-[1.5px] text-[#16745e]">0{i + 1} / {item.name}</small>
-<h3 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em]">{item.question}</h3>
-</li>)}
-</ol>
-</div>
-<div className="mt-10 md:mt-12"><VisibilityChecker openReportPage /></div>
-<p className="sp-report-account mt-6 text-[#526055]">Already have an account? <a className="font-semibold underline underline-offset-4" href="/ai-visibility/dashboard/">Open your workspace</a>.</p>
-</section>
 <div className="partner-band">
 <a className="partner-lockup" href="/openai-partner-network/" aria-label="Learn about Project Sapiens and the OpenAI Partner Network">
 <span className="membership-mark" aria-hidden="true"><ArrowUpRight className="sp-inline-arrow" aria-hidden="true" /></span>
@@ -195,6 +180,22 @@ export default function CompanyHome() {
 </section>
 <div className="wrap">
 
+<section id="ai-visibility" aria-labelledby="ai-visibility-title" className="wrap relative border-t border-[#ddd] !py-16 md:!py-24">
+<div className="sp-section-heading"><p className="sp-eyebrow">Free AI visibility report</p><h2 id="ai-visibility-title">Search ranks pages.<br />AI describes companies.</h2></div>
+<div className="grid gap-10 md:grid-cols-[.65fr_1.35fr] md:gap-[35px]">
+<div>
+<p className="max-w-sm leading-relaxed text-[#555]">People ask {VISIBILITY_ASSISTANTS.slice(0, -1).join(', ')}, and {VISIBILITY_ASSISTANTS[VISIBILITY_ASSISTANTS.length - 1]} who to hire and what to buy. We test what those assistants say about your business, and show you what to change.</p>
+</div>
+<ol className="grid list-none gap-px border border-[#e2e5df] bg-[#e2e5df] p-0 sm:grid-cols-2">
+{VISIBILITY_QUESTIONS.map((item, i) => <li key={item.name} className="bg-white p-7">
+<small className="text-[11px] uppercase tracking-[1.5px] text-[#16745e]">0{i + 1} / {item.name}</small>
+<h3 className="mt-4 text-xl font-semibold leading-snug tracking-[-0.02em]">{item.question}</h3>
+</li>)}
+</ol>
+</div>
+<div className="mt-10 md:mt-12"><VisibilityChecker openReportPage /></div>
+<p className="sp-report-account mt-6 text-[#526055]">Already have an account? <a className="font-semibold underline underline-offset-4" href="/ai-visibility/dashboard/">Open your workspace</a>.</p>
+</section>
 <section className="wrap border-t border-[#ddd] !py-16 md:!py-24" aria-labelledby="company-faq-title">
 <div className="sp-section-heading"><p className="sp-eyebrow">Working with Project Sapiens</p><h2 id="company-faq-title">A few useful answers.</h2></div>
 <div className="grid gap-8 md:grid-cols-2">
